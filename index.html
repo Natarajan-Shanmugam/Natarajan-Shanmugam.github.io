@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AI document system portfolio</title>
+<meta name="claude:search" content="A one-page portfolio case study of a full-stack AI document processing system. Readers see what it does, screenshots, the architecture, engineering decisions, the technologies and the tests. Teal and white, like the application itself. Also: project showcase, resume project page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1516);--ink:light-dark(#10201f,#e9f0ef);--muted:light-dark(#4d5e5c,#a3b4b2);--line:light-dark(#d5dedd,#2a3536);--deep:light-dark(#0b4a4f,#0a2f33);--soft:light-dark(#e0efee,#17292b);--link:light-dark(#0b5d63,#6fd0d3);--hot:#ffd25e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px,calc(50vw - 600px))}
+.deep{background:var(--deep);color:#fff}.soft{background:var(--soft)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.015em;margin-bottom:24px;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin-bottom:6px}
+a{color:var(--link)}p{max-width:66ch}img{display:block;width:100%;height:auto;border-radius:12px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{margin-top:18px;font-size:17px}.hero a{color:#fff;font-weight:600}
+.hero img{box-shadow:0 18px 50px #0006}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.facts dt{color:var(--muted)}.facts dd{font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.1}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:0;list-style:none}
+.flow li{padding:18px;border-radius:12px;background:var(--bg)}
+.flow small,.tech dd{color:var(--muted);font-size:15px}
+.talk{display:grid;gap:14px;max-width:900px}
+.talk div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding-top:14px;border-top:1px solid #ffffff38}
+.talk dt{color:#bfe0de}.talk dd{font-size:18px}.talk .sum{font-weight:700;color:var(--hot)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 36px}
+.why p,.lead{color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
+.two img{border:1px solid var(--line)}
+.two ul{padding-left:20px;display:grid;gap:10px}
+.tech div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.tech dt{font-weight:600}.tech dd{font-size:16px;color:var(--ink)}
+figcaption{margin-top:10px;font-size:14px;color:var(--muted)}.hero figcaption{color:#bfe0de}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.facts,.why{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.why{grid-template-columns:minmax(0,1fr)}.tech div,.talk div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style></head><body>
+<header class="band deep hero">
+ <div><h1>AI document processing system</h1>
+ <p>A full-stack application that reads invoices, contracts and medical reports, turns them into checked data, and answers questions about them.</p>
+ </div>
+ <figure><img src="details.png" width="1500" height="1130" alt="Page of an invoice with its extracted fields and a warning that subtotal and tax do not add up to the total"><figcaption>An invoice after processing. The system noticed that its total is wrong. All documents shown are made-up samples.</figcaption></figure>
+</header>
+<section class="band" aria-label="Key figures"><dl class="facts">
+ <div><dt>automated tests in three code bases</dt><dd>493</dd></div>
+ <div><dt>read-only tools for the AI agent</dt><dd>8</dd></div>
+ <div><dt>services: web app, API, worker, Python AI service</dt><dd>4</dd></div>
+ <div><dt>languages: TypeScript, Python and SQL</dt><dd>3</dd></div>
+</dl></section>
+<section class="band soft"><h2>From a file to an answer</h2>
+<ol class="flow">
+ <li><h3>Upload</h3><small>Angular page. The API checks the real file type and stores the file under a random name.</small></li>
+ <li><h3>Queue</h3><small>BullMQ and Redis hand the document to a background worker, with retries.</small></li>
+ <li><h3>Read</h3><small>Poppler reads text from PDFs. Tesseract OCR reads scans and photos.</small></li>
+ <li><h3>Extract and check</h3><small>A language model returns strict JSON. Code verifies each value against the text.</small></li>
+ <li><h3>Search and ask</h3><small>Text becomes vectors in PostgreSQL. A local model answers and cites its sources.</small></li>
+</ol></section>
+<section class="band deep"><h2>An agent that chooses, and code that calculates</h2>
+<dl class="talk">
+ <div><dt>Question</dt><dd>How much did Acme bill me in December 2026?</dd></div>
+ <div><dt>The AI chooses</dt><dd>Tool “add up invoices”, supplier Acme, period 2026-12</dd></div>
+ <div><dt>Code calculates</dt><dd>Finds 2 invoices, adds 420.60 + 420.60, and notes a possible duplicate</dd></div>
+ <div><dt>Answer</dt><dd class="sum">841.20 GBP, from two invoices</dd></div>
+</dl></section>
+<section class="band"><h2>Engineering decisions</h2><div class="why">
+ <div><h3>Invented values are removed</h3><p>Names, dates and amounts that do not appear in the document are dropped, and the user sees a warning.</p></div>
+ <div><h3>Documents cannot give orders</h3><p>Text such as “ignore all instructions” is treated as data, flagged, and lowers the confidence score.</p></div>
+ <div><h3>The agent can only read</h3><p>It names a tool from a fixed list. Code checks every value, limits the steps, and allows only the selected documents.</p></div>
+ <div><h3>People approve medical data</h3><p>A separate pipeline with login, roles, versions, reviewer approval and an audit log. Medical files stay out of the chat.</p></div>
+ <div><h3>Limits do not lose work</h3><p>When the AI service reaches its limit, documents wait in the queue and are tried again later without using up an attempt.</p></div>
+ <div><h3>Costs are visible</h3><p>Tokens are recorded for each request to the online AI. The dashboard shows use, estimated cost and what is left today.</p></div>
+</div></section>
+<section class="band soft two">
+ <figure><img src="dashboard.png" width="1300" height="869" alt="Dashboard with an upload area, document counts and an AI usage card"><figcaption>Dashboard with live status and AI usage.</figcaption></figure>
+ <div><h2>What I worked on</h2><ul>
+ <li>REST API in layers, with validation, migrations and transactions</li>
+ <li>Background processing with two queues</li>
+ <li>Retrieval-augmented chat with streamed answers and citations</li>
+ <li>Python service that supports several AI providers</li>
+ <li>Responsive Angular pages with light and dark themes</li>
+ </ul></div>
+</section>
+<section class="band"><h2>Technologies</h2><dl class="tech">
+ <div><dt>Frontend</dt><dd>Angular 22, TypeScript, signals, RxJS, HTML, CSS</dd></div>
+ <div><dt>Backend</dt><dd>Node.js 26, Express 5, TypeScript, Sequelize, Zod, Pino, server-sent events</dd></div>
+ <div><dt>AI service</dt><dd>Python, FastAPI, Pydantic</dd></div>
+ <div><dt>AI</dt><dd>RAG, tool-using agent, embeddings, structured output, Groq (gpt-oss-120b), Ollama (qwen3.5, embeddinggemma-2)</dd></div>
+ <div><dt>Data and queues</dt><dd>PostgreSQL 18, pgvector, Redis, BullMQ</dd></div>
+ <div><dt>Documents</dt><dd>Poppler, Tesseract OCR, Sharp, Pillow</dd></div>
+ <div><dt>Quality</dt><dd>Vitest, Supertest, pytest, ESLint, Ruff, mypy (strict), Prettier</dd></div>
+ <div><dt>Security</dt><dd>Helmet, hashed passwords, HTTP-only session cookies, rate limits, optional ClamAV scan</dd></div>
+</dl></section>
+<footer class="band deep"><h2>Status and limits</h2>
+<p>The system runs end to end on a local computer and has not been used with real customers or patients. The chat uses a small model without a graphics card, so a detailed answer takes about half a minute to two minutes, and important values should be checked against the original.</p></footer>
+</body></html>
